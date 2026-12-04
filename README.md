@@ -13,6 +13,7 @@ su carpeta.
 | [`multicarrier/v2/`](multicarrier/v2/) | Multicarrier, variante con fotografía | https://web.temacy.com/multicarrier/v2/ | Propuesta de rediseño (v2, con fotos) |
 | [`estudiorodriguez/`](estudiorodriguez/) | Estudio Rodríguez & Asoc., contadores públicos y consultores tributarios (Córdoba y CABA) | https://web.temacy.com/estudiorodriguez/ | Propuesta de rediseño (v4) |
 | [`examen/`](examen/) | Simulador de examen: Timonel y Patrón (webapp instalable, funciona sin conexión) | https://web.temacy.com/examen/ | Publicado (v8) |
+| [`ziguu/`](ziguu/) | Ziguu, plataforma de compras de materiales para desarrollistas y constructoras | https://web.temacy.com/ziguu/ | Propuesta (v5) |
 
 ## Cómo se publica
 
@@ -76,3 +77,13 @@ En la raíz, `.htaccess` y `robots.txt` piden a los buscadores que no indexen na
   `simulador/preguntero.html`. Al regenerarla cambia el nombre del cache en `sw.js`, así los celulares que ya la
   instalaron bajan la versión nueva.
 - `examen/.htaccess` sirve `sw.js`, `index.html` y el manifest sin cache para que las actualizaciones lleguen enseguida.
+
+## Sobre el sitio de Ziguu
+
+- Brandbook v2 de Ziguu: fondo negro violáceo `#12090F`, degradé magenta → coral → naranja solo en botones, números y
+  titulares cortos, hueso `#F4F1E8`. Títulos en Space Grotesk, texto en Inter y precios en JetBrains Mono.
+- La carpeta `ziguu/` se generó desde la propuesta de diseño (canvas de Claude); se puede editar directo acá.
+- Las maquetas de la app son HTML simplificado, no capturas. Los proveedores y obras que se ven ahí son de ejemplo.
+- Fotos de Unsplash (licencia libre), copiadas en `ziguu/img/`.
+- El formulario "Pedí una demo" todavía no envía (es un prototipo).
+- Generado para `https://web.temacy.com/ziguu/` (canónica y vista previa de links dependen de eso).
