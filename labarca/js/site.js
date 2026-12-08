@@ -71,7 +71,7 @@ var INICIOS = [
   });
 })();
 
-// Mini simulador: preguntas reales del examen de Timonel
+// Mini simulador: preguntas de práctica de Timonel
 (function () {
   var box = document.getElementById('quiz');
   if (!box) return;
@@ -107,7 +107,7 @@ var INICIOS = [
       i++;
       if (i < Q.length) show();
       else {
-        tx.textContent = ok === Q.length ? '¡Perfecto! Estás para rendir.' : 'Vas bien. Con práctica, sale.';
+        tx.textContent = ok === Q.length ? '¡Todas bien!' : 'Seguí practicando en el simulador completo.';
         op.innerHTML = '';
         end.hidden = false;
         end.querySelector('.q-score').innerHTML = '<span class="gt">' + ok + '</span> / ' + Q.length;
