@@ -54,7 +54,7 @@ p{margin:0}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 120px;overflow:hidden;isolation:isolate}
-.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media{position:absolute;top:-22%;left:0;right:0;bottom:0;z-index:-2;will-change:transform}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform-origin:60% 60%}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,19,31,.85) 0%,rgba(6,19,31,.45) 45%,rgba(6,19,31,0) 70%),linear-gradient(180deg,rgba(6,19,31,.5) 0%,rgba(6,19,31,0) 25%,rgba(6,19,31,0) 60%,var(--bg) 100%)}
 .hero-grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;mix-blend-mode:overlay}
@@ -315,3 +315,16 @@ p{margin:0}
 .b .q-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px}
 .q-end:not([hidden])+.q-foot{display:none}
 .m-photo .tag:not(.sun){background:rgba(6,19,31,.72);backdrop-filter:blur(6px);border-color:rgba(243,239,230,.25)}
+
+/* reseñas */
+.reviews{background:radial-gradient(900px 500px at 15% 20%,rgba(255,196,107,.07),transparent 60%)}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.rev-grid{columns:3 300px;column-gap:16px}
+.rv-card{break-inside:avoid;margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.rv-stars{color:var(--sun1);letter-spacing:2px;font-size:15px}
+.rv-card blockquote{margin:14px 0 18px;font:500 clamp(17px,1.4vw,20px)/1.45 var(--fb)}
+.rv-card figcaption b{display:block;font-weight:600}
+.rv-card figcaption span{color:var(--dim);font-size:13px}
+.note{margin-top:22px}
+a.badge{text-decoration:none;color:inherit}
+.next-start[hidden]{display:none}

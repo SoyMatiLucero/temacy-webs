@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
 <link rel="preload" as="image" href="img/hero-1400.webp" imagesrcset="img/hero-m-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/site.js?v=2" defer></script>
+<script src="js/site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -42,6 +42,7 @@
       <a href="#lagos">Los 3 lagos</a>
       <a href="#mas">Paseos y viajes</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="#resenas">Reseñas</a>
       <a class="nav-cta" href="https://wa.me/5493513406719?text=Hola%20La%20Barca%2C%20quiero%20consultar%20por%20los%20cursos" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
     <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button>
@@ -66,12 +67,12 @@
     </div>
     <div class="hero-badges">
       <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Reconocida por Prefectura</b><span>REGINAVE · Registro N° 06 PNA</span></div></div>
-      <div class="badge"><span class="stars" aria-hidden="true">★★★★★</span><div><b>105 reseñas de 5 estrellas</b><span>en Google</span></div></div>
+      <a class="badge" href="#resenas"><span class="stars" aria-hidden="true">★★★★★</span><div><b>5,0 en Google</b><span>más de 110 reseñas</span></div></a>
     </div>
   </div>
   <a class="next-start" href="#cursos">
-    <span class="mono small">Próximo inicio · Timonel de Yate</span>
-    <span class="cd" data-countdown="2027-01-26T20:00:00-03:00"><b data-u="d">--</b><i>días</i><b data-u="h">--</b><i>hs</i><b data-u="m">--</b><i>min</i></span>
+    <span class="mono small" data-cd-label>Próximo inicio · Timonel de Yate</span>
+    <span class="cd" data-countdown><b data-u="d">--</b><i>días</i><b data-u="h">--</b><i>hs</i><b data-u="m">--</b><i>min</i></span>
   </a>
 </section>
 
@@ -112,7 +113,7 @@
           <h3>Timonel de Yate</h3>
           <p>Sin conocimientos previos, aprendé a gobernar veleros y cruceros de hasta 20 metros de eslora. Maniobras a vela en la flota y a motor en la lancha escuela.</p>
           <dl class="c-meta">
-            <div><dt>Inicio</dt><dd>26 ene 2027</dd></div>
+            <div><dt>Inicio</dt><dd data-inicio="2027-01-26">26 ene 2027</dd></div>
             <div><dt>Duración</dt><dd>13 a 14 semanas</dd></div>
             <div><dt>Modalidad</dt><dd>Online + prácticas</dd></div>
           </dl>
@@ -127,7 +128,7 @@
           <h3>Patrón de Yate</h3>
           <p>Para timoneles que quieren ir más lejos: navegación costera marítima hasta 30 millas de la costa y Río de la Plata sin limitaciones.</p>
           <dl class="c-meta">
-            <div><dt>Inicio</dt><dd>27 ene 2027</dd></div>
+            <div><dt>Inicio</dt><dd data-inicio="2027-01-27">27 ene 2027</dd></div>
             <div><dt>Duración</dt><dd>13 a 14 semanas</dd></div>
             <div><dt>Modalidad</dt><dd>Online + prácticas</dd></div>
           </dl>
@@ -141,7 +142,7 @@
           <div class="c-tags"><span class="tag">Motor</span></div>
           <h3>Conductor Náutico</h3>
           <p>Lanchas y semirrígidos hasta 10 m y 150 HP, y motos de agua sin límite de potencia.</p>
-          <dl class="c-meta"><div><dt>Próximo</dt><dd>Marzo 2027</dd></div><div><dt>Duración</dt><dd>4 a 5 semanas</dd></div></dl>
+          <dl class="c-meta"><div><dt>Próximo</dt><dd data-inicio="2027-03-01">Marzo 2027</dd></div><div><dt>Duración</dt><dd>4 a 5 semanas</dd></div></dl>
           <div class="c-foot"><div class="price"><b>$199.000</b><span>o 2 cuotas de $99.900</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Conductor%20N%C3%A1utico">Consultar →</a></div>
         </div>
       </article>
@@ -152,7 +153,7 @@
           <div class="c-tags"><span class="tag">Motor</span></div>
           <h3>Timonel de Yate a motor</h3>
           <p>Lanchas y cruceros de hasta 20 m de eslora, sin límite de potencia. Carnet oficial de Timonel a Motor.</p>
-          <dl class="c-meta"><div><dt>Próximo</dt><dd>Febrero 2027</dd></div><div><dt>Duración</dt><dd>13 a 14 semanas</dd></div></dl>
+          <dl class="c-meta"><div><dt>Próximo</dt><dd data-inicio="2027-02-01">Febrero 2027</dd></div><div><dt>Duración</dt><dd>13 a 14 semanas</dd></div></dl>
           <div class="c-foot"><div class="price"><b>$465.000</b><span>o 3 cuotas de $175.000</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Timonel%20a%20motor">Consultar →</a></div>
         </div>
       </article>
@@ -163,7 +164,7 @@
           <div class="c-tags"><span class="tag">100% práctica</span></div>
           <h3>Perfecciona&shy;miento</h3>
           <p>Para timoneles y patrones: maniobras de puerto, mal tiempo, mantenimiento e iniciación a regatas.</p>
-          <dl class="c-meta"><div><dt>Próximo</dt><dd>Febrero 2027</dd></div><div><dt>Duración</dt><dd>13 a 14 semanas</dd></div></dl>
+          <dl class="c-meta"><div><dt>Próximo</dt><dd data-inicio="2027-02-01">Febrero 2027</dd></div><div><dt>Duración</dt><dd>13 a 14 semanas</dd></div></dl>
           <div class="c-foot"><div class="price"><b>$585.000</b><span>o 3 cuotas de $195.000</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Perfeccionamiento">Consultar →</a></div>
         </div>
       </article>
@@ -174,11 +175,12 @@
           <div class="c-tags"><span class="tag">Competición</span></div>
           <h3>Curso de Regata</h3>
           <p>4 meses en barcos escuela full regata (J24 y DS24), rotando puestos y corriendo el calendario de Córdoba.</p>
-          <dl class="c-meta"><div><dt>Inicio</dt><dd>11 de febrero</dd></div><div><dt>Horario</dt><dd>16:30 a 19:30</dd></div></dl>
+          <dl class="c-meta"><div><dt>Inicio</dt><dd data-inicio="2027-02-11">11 feb 2027</dd></div><div><dt>Horario</dt><dd>16:30 a 19:30</dd></div></dl>
           <div class="c-foot"><div class="price"><b>4 × $220.000</b><span>por persona</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20el%20Curso%20de%20Regata">Consultar →</a></div>
         </div>
       </article>
     </div>
+    <p class="note small dim">Fechas y valores publicados por la escuela en diciembre de 2026. Confirmá el valor vigente por WhatsApp antes de inscribirte.</p>
   </div>
 </section>
 
@@ -347,6 +349,28 @@
   </div>
 </section>
 
+<!-- RESEÑAS -->
+<section class="sec reviews" id="resenas">
+  <div class="wrap">
+    <div class="rev-head">
+      <div>
+        <p class="kicker mono">Lo que dicen los alumnos</p>
+        <h2 class="h2">5,0 <em class="serif">en Google.</em></h2>
+      </div>
+      <a class="btn btn-ghost" href="https://maps.google.com/?cid=5131533806781814796" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+    </div>
+    <div class="rev-grid">
+        <figure class="rv-card"><div class="rv-stars" aria-label="5 estrellas">★★★★★</div><blockquote>“Me encontré con instructores muy profesionales, con una gran calidad humana y verdadera vocación de enseñanza. No solo transmiten los conocimientos técnicos, sino también la pasión por la náutica.”</blockquote><figcaption><b>Luciano A.</b><span>Timonel de Yate · Google</span></figcaption></figure>
+        <figure class="rv-card"><div class="rv-stars" aria-label="5 estrellas">★★★★★</div><blockquote>“Lo que enseñan es de un nivel altísimo, con excelente material no solo náutico sino didáctico.”</blockquote><figcaption><b>Gonzalo S.</b><span>Timonel y Patrón · Google</span></figcaption></figure>
+        <figure class="rv-card"><div class="rv-stars" aria-label="5 estrellas">★★★★★</div><blockquote>“Fue una experiencia fenomenal y me felicito de haber elegido la Barca Náutica como puerta a la navegación. Examen aprobado ante Prefectura Naval.”</blockquote><figcaption><b>Marcelo C.</b><span>Timonel de Yate · Google</span></figcaption></figure>
+        <figure class="rv-card"><div class="rv-stars" aria-label="5 estrellas">★★★★★</div><blockquote>“Excelente el curso de timonel, nos preparan muy bien para rendir el examen teórico y práctico! Muy completo!”</blockquote><figcaption><b>María Esther G.</b><span>Timonel de Yate · Google</span></figcaption></figure>
+        <figure class="rv-card"><div class="rv-stars" aria-label="5 estrellas">★★★★★</div><blockquote>“Los profesores Luciano, Charly y Pablo son unos auténticos genios y conocedores de todo el mundo náutico. Tienen gran pedagogía.”</blockquote><figcaption><b>Fabio S.</b><span>Curso · Google</span></figcaption></figure>
+        <figure class="rv-card"><div class="rv-stars" aria-label="5 estrellas">★★★★★</div><blockquote>“Realmente son los mejores de la ciudad, más que feliz por el trato y la dedicación.”</blockquote><figcaption><b>Guada M.</b><span>Curso · Google</span></figcaption></figure>
+    </div>
+    <p class="note small dim">Fragmentos de reseñas públicas de Google Maps.</p>
+  </div>
+</section>
+
 <!-- MÁS ALLÁ DEL CURSO -->
 <section class="sec more" id="mas">
   <div class="wrap">
@@ -418,7 +442,7 @@
   <div class="wrap foot-in">
     <div class="f-brand">
       <img src="img/logo-blanco.png" alt="La Barca" width="110" height="45">
-      <p class="small dim">Villa Carlos Paz y Los Molinos, Córdoba (5152)</p>
+      <p class="small dim">Américo Vespucio 78, Villa Carlos Paz, Córdoba (5152)</p>
     </div>
     <div><h4>Escuela</h4><a href="#cursos">Timonel de Yate</a><a href="#cursos">Patrón de Yate</a><a href="#cursos">Conductor Náutico</a><a href="#cursos">Perfeccionamiento</a><a href="#cursos">Regata</a></div>
     <div><h4>Online</h4><a href="../examen/" target="_blank" rel="noopener">Simulador de examen</a><a href="../examen/videos/" target="_blank" rel="noopener">Videos de ejercicios</a></div>
