@@ -96,7 +96,7 @@ En la raíz, `.htaccess` y `robots.txt` piden a los buscadores que no indexen na
 - Concepto "noche de lago": azul profundo con degradé de atardecer. Títulos Clash Display, texto General Sans
   (Fontshare), datos en JetBrains Mono, acentos en Instrument Serif itálica.
 - Imágenes generadas con Gemini en `labarca/img/` (hero, cursos de Timonel, Conductor y Regata, paseos, viajes,
-  campus online, cierre). Las fotos de los lagos, la flota y algunos cursos se toman directo de labarcanautica.com:
+  campus online, cierre). Las fotos de los lagos y la flota se toman directo de labarcanautica.com (unos 2,2 MB, con carga diferida):
   si ese sitio cambia de rutas, hay que bajarlas al repo.
 - Precios, fechas y datos de contacto copiados de labarcanautica.com (diciembre 2026). Las modalidades marcadas
   "Propuesta" en el campus online todavía no existen.
