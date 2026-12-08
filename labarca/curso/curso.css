@@ -108,9 +108,14 @@ p{margin:0}
   .q-body{grid-template-columns:1fr}
   .sim{flex-direction:column;align-items:flex-start}
   .reel-wrap{grid-template-columns:1fr}
-  .reel{max-width:300px}
+  
   .top .sep,.top>.mono{display:none}
   .demo{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:24px}
+.reels figure{margin:0}
+.reels figcaption{margin-top:10px;font-weight:600;font-size:15px}
+.block-head p.dim{max-width:60ch;margin-top:8px}
+@media (max-width:600px){.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.reels figcaption{font-size:13px}}
