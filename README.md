@@ -14,6 +14,7 @@ su carpeta.
 | [`estudiorodriguez/`](estudiorodriguez/) | Estudio Rodríguez & Asoc., contadores públicos y consultores tributarios (Córdoba y CABA) | https://web.temacy.com/estudiorodriguez/ | Propuesta de rediseño (v4) |
 | [`examen/`](examen/) | Simulador de examen: Timonel y Patrón (webapp instalable, funciona sin conexión) | https://web.temacy.com/examen/ | Publicado (v8) |
 | [`ziguu/`](ziguu/) | Ziguu, plataforma de compras de materiales para desarrollistas y constructoras | https://web.temacy.com/ziguu/ | Propuesta (v5) |
+| [`labarca/`](labarca/) | La Barca Náutica, escuela náutica en los lagos de Córdoba, con campus online | https://web.temacy.com/labarca/ | Propuesta (v1) |
 
 ## Cómo se publica
 
@@ -87,3 +88,15 @@ En la raíz, `.htaccess` y `robots.txt` piden a los buscadores que no indexen na
 - Fotos de Unsplash (licencia libre), copiadas en `ziguu/img/`.
 - El formulario "Pedí una demo" todavía no envía (es un prototipo).
 - Generado para `https://web.temacy.com/ziguu/` (canónica y vista previa de links dependen de eso).
+
+## Sobre el sitio de La Barca
+
+- Propuesta de rediseño para labarcanautica.com que suma la oferta online (simulador y videos de `examen/`).
+- Esta carpeta es la fuente: HTML, CSS y JavaScript a mano, GSAP + ScrollTrigger en `labarca/js/vendor/`.
+- Concepto "noche de lago": azul profundo con degradé de atardecer. Títulos Clash Display, texto General Sans
+  (Fontshare), datos en JetBrains Mono, acentos en Instrument Serif itálica.
+- Imágenes generadas con Gemini en `labarca/img/` (hero, cursos de Timonel, Conductor y Regata, paseos, viajes,
+  campus online, cierre). Las fotos de los lagos, la flota y algunos cursos se toman directo de labarcanautica.com:
+  si ese sitio cambia de rutas, hay que bajarlas al repo.
+- Precios, fechas y datos de contacto copiados de labarcanautica.com (diciembre 2026). Las modalidades marcadas
+  "Propuesta" en el campus online todavía no existen.
