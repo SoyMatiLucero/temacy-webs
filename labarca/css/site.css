@@ -170,7 +170,7 @@ p{margin:0}
 .b-video{grid-column:span 2;grid-row:span 2;padding:0;text-decoration:none;min-height:460px;display:block;background:#0B1C2A}
 .b-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1);transition:transform 1.2s}
 .b-video:hover .b-bg{transform:scale(1.04)}
-.screen{position:absolute;top:28px;right:28px;width:min(46%,280px);aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 6px rgba(243,239,230,.08);transform:rotate(2deg);transition:transform .6s}
+.screen{position:absolute;top:28px;right:28px;width:min(46%,280px);aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0b1a26;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 6px rgba(243,239,230,.08);transform:rotate(2deg);transition:transform .6s}
 .b-video:hover .screen{transform:rotate(0) scale(1.03)}
 .screen video{width:100%;height:100%;object-fit:cover;display:block}
 .b-over{position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(180deg,transparent,rgba(6,19,31,.92) 45%)}
