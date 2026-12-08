@@ -15,6 +15,7 @@ su carpeta.
 | [`examen/`](examen/) | Simulador de examen: Timonel y Patrón (webapp instalable, funciona sin conexión) | https://web.temacy.com/examen/ | Publicado (v8) |
 | [`ziguu/`](ziguu/) | Ziguu, plataforma de compras de materiales para desarrollistas y constructoras | https://web.temacy.com/ziguu/ | Propuesta (v5) |
 | [`labarca/`](labarca/) | La Barca Náutica, escuela náutica en los lagos de Córdoba, con campus online | https://web.temacy.com/labarca/ | Propuesta (v1) |
+| [`labarca/simulador/`](labarca/simulador/) | Simulador de examen con la marca La Barca (misma app que `examen/`, generada) | https://web.temacy.com/labarca/simulador/ | Propuesta (v1) |
 
 ## Cómo se publica
 
