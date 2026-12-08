@@ -284,3 +284,25 @@ window.addEventListener('DOMContentLoaded', function () {
   var nav = document.getElementById('nav');
   if (nav) new MutationObserver(function () { hud.style.visibility = nav.classList.contains('open') ? 'hidden' : ''; }).observe(nav, { attributes: true, attributeFilter: ['class'] });
 })();
+
+// Videos de fondo: se elige vertical u horizontal según la pantalla, se cargan cuando están por verse,
+// aparecen recién cuando ya reproducen (debajo queda la foto) y no se cargan con "ahorro de datos" o sin animaciones.
+(function () {
+  var vs = document.querySelectorAll('video.bgv');
+  var save = navigator.connection && navigator.connection.saveData;
+  if (!vs.length || reduce || save || !('IntersectionObserver' in window)) return;
+  var vertical = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) {
+          v.src = v.getAttribute(vertical ? 'data-m' : 'data-d');
+          v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true });
+        }
+        v.play().catch(function () {});
+      } else if (v.src) v.pause();
+    });
+  }, { rootMargin: '300px' });
+  vs.forEach(function (v) { io.observe(v); });
+})();
