@@ -1,5 +1,5 @@
 // Cache para uso sin conexión. Cambia la versión con cada publicación.
-const CACHE = "labarca-sim-fac05ad4";
+const CACHE = "labarca-sim-3278ddd5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "../img/logo-blanco.png", "fonts/fonts.css", "fonts/atkinson-hyperlegible-400.woff2", "fonts/atkinson-hyperlegible-700.woff2", "fonts/barlow-condensed-500.woff2", "fonts/barlow-condensed-600.woff2", "fonts/barlow-condensed-700.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "icons/maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

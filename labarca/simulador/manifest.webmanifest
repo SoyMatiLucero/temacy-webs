@@ -1,7 +1,7 @@
 {
- "name": "Simulador de examen · La Barca Náutica",
+ "name": "Simulador de práctica · La Barca Náutica",
  "short_name": "La Barca",
- "description": "Practicá para el examen de Timonel y Patrón de Yate. Funciona sin conexión.",
+ "description": "Practicá Timonel y Patrón de Yate. Funciona sin conexión.",
  "lang": "es",
  "start_url": "./",
  "scope": "./",
