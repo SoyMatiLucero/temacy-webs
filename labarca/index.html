@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
 <link rel="preload" as="image" href="img/hero-1400.webp" imagesrcset="img/hero-m-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=79c1fd31">
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/site.js?v=4" defer></script>
+<script src="js/site.js?v=fceda734" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -55,6 +55,7 @@
 <section class="hero" id="inicio">
   <div class="hero-media" aria-hidden="true">
     <picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/hero-m-900.webp"><img src="img/hero-1400.webp" srcset="img/hero-800.webp 800w, img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" sizes="100vw" alt="" fetchpriority="high"></picture>
+    <video class="bgv" muted loop playsinline preload="none" data-d="img/hero-1280.mp4" data-m="img/hero-m.mp4"></video>
   </div>
   <svg class="hero-grid" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none"><defs><pattern id="g" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs><rect width="1440" height="900" fill="url(#g)"/></svg>
   <div class="wrap hero-in">
@@ -94,7 +95,7 @@
 <section class="sec" id="cursos">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker mono">01 · Escuela náutica</p>
+      <p class="kicker mono">WP 01 · Escuela náutica</p>
       <h2 class="h2">Cursos para cada <em class="serif">habilitación.</em></h2>
       <p class="sub">Teoría online en vivo por Zoom, aula virtual con todo el material y prácticas en el lago que te quede más cómodo. Programa oficial de Prefectura Naval Argentina.</p>
     </div>
@@ -188,7 +189,7 @@
 <section class="sec range" id="hasta-donde">
   <div class="wrap range-in">
     <div class="range-copy">
-      <p class="kicker mono">02 · Hasta dónde llegás</p>
+      <p class="kicker mono">WP 02 · Hasta dónde llegás</p>
       <h2 class="h2">Hasta dónde te deja <em class="serif">navegar cada carnet.</em></h2>
       <p class="sub">Tocá cada habilitación para ver la zona.</p>
       <div class="rlist" role="tablist" aria-label="Habilitaciones">
@@ -232,9 +233,13 @@
 <section class="sec online" id="online">
   <div class="wrap">
     <div class="sec-head center">
-      <p class="kicker mono">03 · Campus online <span class="pill">Nuevo</span></p>
+      <p class="kicker mono">WP 03 · Campus online <span class="pill">Nuevo</span></p>
       <h2 class="h2 xl">Practicá <br><span class="gt">desde el celular.</span></h2>
       <p class="sub">Un simulador con más de 300 preguntas, videos de los ejercicios de cálculo y repasos en audio, para practicar entre clase y clase desde donde estés.</p>
+    </div>
+    <div class="ctas center online-ctas">
+      <a class="btn btn-sun" href="curso/">Mirá una clase de muestra <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="simulador/">Probá el simulador</a>
     </div>
 
     <div class="bento">
@@ -309,7 +314,7 @@
 <section class="sec lakes" id="lagos">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker mono">04 · Tres sedes</p>
+      <p class="kicker mono">WP 04 · Tres sedes</p>
       <h2 class="h2">Cursás en cualquiera <em class="serif">de los tres lagos.</em></h2>
       <p class="sub">Somos la escuela que dicta los cursos en los tres lagos de Córdoba. Cursás en el que te quede más cómodo y podés navegar los otros dos.</p>
     </div>
@@ -335,7 +340,7 @@
   <div class="wrap fleet-in">
     <div class="fleet-img"><img loading="lazy" src="https://labarcanautica.com/bitfront/assets/bitimages/cursos/curso-regata-1.png" alt="Velero DS24 de la escuela con spinnaker rojo"></div>
     <div>
-      <p class="kicker mono">05 · Flota propia</p>
+      <p class="kicker mono">WP 05 · Flota propia</p>
       <h2 class="h2">La flota escuela <em class="serif">más grande del país.</em></h2>
       <ul class="fleet-list">
         <li><b>4</b><span>Veleros DS24 <small>Zonda · 2020</small></span></li>
@@ -354,7 +359,7 @@
   <div class="wrap">
     <div class="rev-head">
       <div>
-        <p class="kicker mono">Lo que dicen los alumnos</p>
+        <p class="kicker mono">WP 06 · Lo que dicen los alumnos</p>
         <h2 class="h2">5,0 <em class="serif">en Google.</em></h2>
       </div>
       <a class="btn btn-ghost" href="https://maps.google.com/?cid=5131533806781814796" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
@@ -375,7 +380,7 @@
 <section class="sec more" id="mas">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker mono">06 · Después del curso</p>
+      <p class="kicker mono">WP 07 · Después del curso</p>
       <h2 class="h2">Y después, <em class="serif">a seguir navegando.</em></h2>
     </div>
     <div class="more-grid">
@@ -408,7 +413,7 @@
 <section class="sec faq" id="preguntas">
   <div class="wrap faq-in">
     <div>
-      <p class="kicker mono">07 · Preguntas</p>
+      <p class="kicker mono">WP 08 · Preguntas</p>
       <h2 class="h2">Preguntas <em class="serif">frecuentes.</em></h2>
       <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%20La%20Barca%2C%20tengo%20una%20consulta">Preguntanos por WhatsApp</a>
     </div>
@@ -424,8 +429,8 @@
 </section>
 
 <!-- CTA FINAL -->
-<section class="final">
-  <div class="final-media" aria-hidden="true"><img loading="lazy" src="img/noche-2000.webp" srcset="img/noche-900.webp 900w, img/noche-2000.webp 2000w" sizes="100vw" alt=""></div>
+<section class="final" id="puerto">
+  <div class="final-media" aria-hidden="true"><img loading="lazy" src="img/noche-2000.webp" srcset="img/noche-900.webp 900w, img/noche-2000.webp 2000w" sizes="100vw" alt=""><video class="bgv" muted loop playsinline preload="none" data-d="img/noche-1280.mp4" data-m="img/noche-m.mp4"></video></div>
   <div class="wrap final-in">
     <h2 class="h-final">Reservá tu lugar.</h2>
     <p class="lead">Para el próximo curso o por cualquier consulta, escribinos. Te responde alguien de la escuela.</p>
@@ -445,7 +450,7 @@
       <p class="small dim">Américo Vespucio 78, Villa Carlos Paz, Córdoba (5152)</p>
     </div>
     <div><h4>Escuela</h4><a href="#cursos">Timonel de Yate</a><a href="#cursos">Patrón de Yate</a><a href="#cursos">Conductor Náutico</a><a href="#cursos">Perfeccionamiento</a><a href="#cursos">Regata</a></div>
-    <div><h4>Online</h4><a href="simulador/">Simulador de examen</a><a href="simulador/videos/">Videos de ejercicios</a></div>
+    <div><h4>Online</h4><a href="curso/">Clase de muestra</a><a href="simulador/">Simulador de examen</a><a href="simulador/videos/">Videos de ejercicios</a></div>
     <div><h4>Contacto</h4><a href="https://wa.me/5493513406719" target="_blank" rel="noopener">+54 351 340-6719</a><a href="mailto:info@labarcanautica.com">info@labarcanautica.com</a><a href="https://www.instagram.com/la_barca_nautica/" target="_blank" rel="noopener">@la_barca_nautica</a><span class="small dim">Paseos: Charly, 351 202 0552</span></div>
   </div>
   <div class="wrap legal small dim">

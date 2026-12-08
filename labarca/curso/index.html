@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aula virtual · Timonel de Yate · La Barca Náutica</title>
+<meta name="description" content="Clase de muestra del curso online de Timonel de La Barca Náutica: boyas IALA en video animado, ejercicios interactivos y simulador.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06131F">
+<meta property="og:title" content="Aula virtual de La Barca · Clase de muestra">
+<meta property="og:description" content="Boyas IALA en cinco minutos, con ejercicios para practicar.">
+<meta property="og:image" content="https://web.temacy.com/labarca/curso/media/clase-boyas-iala.jpg">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&amp;f[]=general-sans@400,500,600&amp;display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="curso.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Volver a La Barca Náutica"><img src="../img/logo-blanco.png" alt="La Barca" width="138" height="56"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <span class="mono small dim">AULA VIRTUAL</span>
+  <span class="demo mono">Clase de muestra</span>
+  <a class="back" href="../">← Volver a la web</a>
+</header>
+
+<div class="course">
+  <div class="course-head">
+    <p class="mono small sun">TIMONEL DE YATE · CURSO ONLINE</p>
+    <h1>Balizamiento <span class="serif sun">IALA</span></h1>
+    <div class="progress" aria-label="Progreso del curso"><span style="width:43%"></span></div>
+    <p class="small dim">Módulo 4 de 7 · Programa de ejemplo</p>
+  </div>
+
+  <div class="layout">
+    <aside class="side" aria-label="Módulos del curso">
+      <details open>
+        <summary class="mono small">Módulos del curso</summary>
+        <ol class="mods">
+          <li class="done"><span class="n">1</span>Nomenclatura y partes del barco</li>
+          <li class="done"><span class="n">2</span>Seguridad a bordo</li>
+          <li class="done"><span class="n">3</span>Legislación</li>
+          <li class="on"><span class="n">4</span>Balizamiento IALA
+            <ol class="les">
+              <li><a href="#clase">Clase animada · 5 min</a></li>
+              <li><a href="#practica">Practicá las boyas</a></li>
+              <li><a href="#simulador">Simulador</a></li>
+              <li><a href="#redes">Reel para repasar</a></li>
+            </ol>
+          </li>
+          <li class="soon"><span class="n">5</span>Reglas para evitar abordajes (RIPA)</li>
+          <li class="soon"><span class="n">6</span>Luces y marcas de buques</li>
+          <li class="soon"><span class="n">7</span>Prácticas en el lago</li>
+        </ol>
+      </details>
+    </aside>
+
+    <main id="main">
+      <section id="clase" class="block">
+        <div class="player">
+          <video controls playsinline preload="none" poster="media/clase-boyas-iala.jpg">
+            <source src="media/clase-boyas-iala.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="lesson-meta">
+          <div>
+            <p class="mono small dim">CLASE 4.1</p>
+            <h2>Boyas IALA, en cinco minutos</h2>
+            <p class="dim">Laterales, bifurcación, cardinales con el truco del reloj, peligro aislado, aguas seguras, especial y nuevo peligro. De día y de noche.</p>
+          </div>
+          <ul class="chips">
+            <li>Rojas a estribor, entrando</li>
+            <li>El reloj de las cardinales</li>
+            <li>Leer el ritmo de una luz</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="practica" class="block">
+        <div class="block-head">
+          <p class="mono small sun">PRACTICÁ LO QUE VISTE</p>
+          <h2>¿Qué boya es?</h2>
+        </div>
+        <div class="quiz" id="quiz">
+          <div class="modes" role="tablist">
+            <button role="tab" data-mode="dia" aria-selected="true">De día</button>
+            <button role="tab" data-mode="noche" aria-selected="false">De noche</button>
+            <button role="tab" data-mode="lado" aria-selected="false">¿Por dónde paso?</button>
+          </div>
+          <div class="q-body">
+            <div class="q-scene"><svg id="scene" viewBox="0 0 400 300" role="img" aria-label="Boya del ejercicio"></svg></div>
+            <div class="q-side">
+              <p class="q-text" id="qtext"></p>
+              <div class="q-opts" id="qopts"></div>
+              <p class="q-fb" id="qfb" aria-live="polite"></p>
+              <div class="q-foot">
+                <span class="mono small dim" id="qscore">0 de 0</span>
+                <button class="btn btn-sun sm" id="qnext" hidden>Otra →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulador" class="block">
+        <a class="sim" href="../simulador/">
+          <div>
+            <p class="mono small sun">SIMULADOR</p>
+            <h2>Seguí con más de 300 preguntas</h2>
+            <p class="dim">Timonel y Patrón, con boyas y luces animadas, partes del velero, quién tiene paso y ejercicios de cálculo con dibujo. Funciona en el celular.</p>
+          </div>
+          <span class="btn btn-sun">Abrir el simulador →</span>
+        </a>
+      </section>
+
+      <section id="redes" class="block">
+        <div class="reel-wrap">
+          <div class="reel">
+            <video controls playsinline preload="none" poster="media/reel-prioridad.jpg">
+              <source src="media/reel-prioridad.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div>
+            <p class="mono small sun">TAMBIÉN EN REDES</p>
+            <h2>Reels de 40 segundos para repasar</h2>
+            <p class="dim">Cada tema del curso tiene su versión corta para Instagram: una pregunta, la respuesta y el truco para no olvidarla. Sirven para repasar y para que más gente conozca la escuela.</p>
+            <a class="lnk" href="https://www.instagram.com/la_barca_nautica/" target="_blank" rel="noopener">@la_barca_nautica →</a>
+          </div>
+        </div>
+      </section>
+
+      <nav class="next">
+        <a href="../#cursos" class="btn btn-ghost">Ver los cursos</a>
+        <a href="https://wa.me/5493513406719?text=Hola%20La%20Barca%2C%20quiero%20consultar%20por%20el%20curso%20online" class="btn btn-sun" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </nav>
+    </main>
+  </div>
+</div>
+
+<footer class="foot small dim">
+  <p>La Barca Náutica · Villa Carlos Paz, Córdoba · Escuela náutica habilitada por Prefectura</p>
+</footer>
+<script src="curso.js?v=1"></script>
+</body>
+</html>
