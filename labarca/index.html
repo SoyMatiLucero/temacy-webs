@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
 <link rel="preload" as="image" href="img/hero-1400.webp" imagesrcset="img/hero-m-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="css/site.css?v=b7709a70">
+<link rel="stylesheet" href="css/site.css?v=c147c9ee">
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/site.js?v=fceda734" defer></script>
+<script src="js/site.js?v=1504c308" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -108,7 +108,7 @@
 
     <div class="courses">
       <article class="course big" data-k="hab">
-        <div class="c-img"><img loading="lazy" src="img/timonel-1000.webp" alt="Alumno al timón de un velero con su instructor"></div>
+        <div class="c-img"><span class="c-cd" data-cd="2027-01-26"></span><img loading="lazy" src="img/timonel-1000.webp" alt="Alumno al timón de un velero con su instructor"></div>
         <div class="c-body">
           <div class="c-tags"><span class="tag sun">El más elegido</span><span class="tag">Vela y motor</span></div>
           <h3>Timonel de Yate</h3>
@@ -118,12 +118,13 @@
             <div><dt>Duración</dt><dd>13 a 14 semanas</dd></div>
             <div><dt>Modalidad</dt><dd>Online + prácticas</dd></div>
           </dl>
+          <div class="c-alc" aria-label="Zona habilitada: costa"><div class="alc-bar"><i class="on"><span>Lagos</span></i><i class="on"><span>Costa</span></i><i class=""><span>30 mn</span></i></div><small>Hasta 20 m · vela y motor</small></div>
           <div class="c-foot"><div class="price"><b>$1.100.000</b><span>Material $265.000 + hasta 3 cuotas de $265.000</span></div><a class="btn btn-sun sm" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Timonel%20de%20Yate%20(inicio%2026%20de%20enero)">Reservar lugar</a></div>
         </div>
       </article>
 
       <article class="course big" data-k="hab">
-        <div class="c-img"><img loading="lazy" src="img/patron-900.webp" alt="Velero crucero navegando en el mar con rizo en la mayor"></div>
+        <div class="c-img"><span class="c-cd" data-cd="2027-01-27"></span><img loading="lazy" src="img/patron-900.webp" alt="Velero crucero navegando en el mar con rizo en la mayor"></div>
         <div class="c-body">
           <div class="c-tags"><span class="tag">Avanzado</span><span class="tag">Vela y motor</span></div>
           <h3>Patrón de Yate</h3>
@@ -133,51 +134,56 @@
             <div><dt>Duración</dt><dd>13 a 14 semanas</dd></div>
             <div><dt>Modalidad</dt><dd>Online + prácticas</dd></div>
           </dl>
+          <div class="c-alc" aria-label="Zona habilitada: hasta 30 mn"><div class="alc-bar"><i class="on"><span>Lagos</span></i><i class="on"><span>Costa</span></i><i class="on"><span>30 mn</span></i></div><small>Vela y motor · hasta 30 millas</small></div>
           <div class="c-foot"><div class="price"><b>$1.180.000</b><span>Material $295.000 + hasta 3 cuotas de $295.000</span></div><a class="btn btn-sun sm" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Patr%C3%B3n%20de%20Yate%20(inicio%2027%20de%20enero)">Reservar lugar</a></div>
         </div>
       </article>
 
       <article class="course" data-k="hab">
-        <div class="c-img"><img loading="lazy" src="img/conductor-1000.webp" alt="Práctica de amarre con lancha escuela"></div>
+        <div class="c-img"><span class="c-cd" data-cd="2027-03-01" data-aprox></span><img loading="lazy" src="img/conductor-1000.webp" alt="Práctica de amarre con lancha escuela"></div>
         <div class="c-body">
           <div class="c-tags"><span class="tag">Motor</span></div>
           <h3>Conductor Náutico</h3>
           <p>Lanchas y semirrígidos hasta 10 m y 150 HP, y motos de agua sin límite de potencia.</p>
           <dl class="c-meta"><div><dt>Próximo</dt><dd data-inicio="2027-03-01">Marzo 2027</dd></div><div><dt>Duración</dt><dd>4 a 5 semanas</dd></div></dl>
-          <div class="c-foot"><div class="price"><b>$199.000</b><span>o 2 cuotas de $99.900</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Conductor%20N%C3%A1utico">Consultar →</a></div>
+          <div class="c-alc" aria-label="Zona habilitada: lagos y ríos"><div class="alc-bar"><i class="on"><span>Lagos</span></i><i class=""><span>Costa</span></i><i class=""><span>30 mn</span></i></div><small>Hasta 10 m y 150 HP · motos de agua</small></div>
+          <div class="c-foot"><div class="price"><b>$199.000</b><span>o 2 cuotas de $99.900</span></div><a class="btn btn-ghost sm" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Conductor%20N%C3%A1utico">Consultar <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
 
       <article class="course" data-k="hab">
-        <div class="c-img"><img loading="lazy" src="img/motor-900.webp" alt="Crucero a motor navegando en el delta"></div>
+        <div class="c-img"><span class="c-cd" data-cd="2027-02-01" data-aprox></span><img loading="lazy" src="img/motor-900.webp" alt="Crucero a motor navegando en el delta"></div>
         <div class="c-body">
           <div class="c-tags"><span class="tag">Motor</span></div>
           <h3>Timonel de Yate a motor</h3>
           <p>Lanchas y cruceros de hasta 20 m de eslora, sin límite de potencia. Carnet oficial de Timonel a Motor.</p>
           <dl class="c-meta"><div><dt>Próximo</dt><dd data-inicio="2027-02-01">Febrero 2027</dd></div><div><dt>Duración</dt><dd>13 a 14 semanas</dd></div></dl>
-          <div class="c-foot"><div class="price"><b>$465.000</b><span>o 3 cuotas de $175.000</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Timonel%20a%20motor">Consultar →</a></div>
+          <div class="c-alc" aria-label="Zona habilitada: costa"><div class="alc-bar"><i class="on"><span>Lagos</span></i><i class="on"><span>Costa</span></i><i class=""><span>30 mn</span></i></div><small>Hasta 20 m · sin límite de HP</small></div>
+          <div class="c-foot"><div class="price"><b>$465.000</b><span>o 3 cuotas de $175.000</span></div><a class="btn btn-ghost sm" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Timonel%20a%20motor">Consultar <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
 
       <article class="course" data-k="exp">
-        <div class="c-img"><img loading="lazy" src="img/perfeccionamiento-900.webp" alt="Maniobra de amarre en el muelle"></div>
+        <div class="c-img"><span class="c-cd" data-cd="2027-02-01" data-aprox></span><img loading="lazy" src="img/perfeccionamiento-900.webp" alt="Maniobra de amarre en el muelle"></div>
         <div class="c-body">
           <div class="c-tags"><span class="tag">100% práctica</span></div>
           <h3>Perfecciona&shy;miento</h3>
           <p>Para timoneles y patrones: maniobras de puerto, mal tiempo, mantenimiento e iniciación a regatas.</p>
           <dl class="c-meta"><div><dt>Próximo</dt><dd data-inicio="2027-02-01">Febrero 2027</dd></div><div><dt>Duración</dt><dd>13 a 14 semanas</dd></div></dl>
-          <div class="c-foot"><div class="price"><b>$585.000</b><span>o 3 cuotas de $195.000</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Perfeccionamiento">Consultar →</a></div>
+          <div class="c-alc req"><small>Requisito: carnet de Timonel o Patrón</small></div>
+          <div class="c-foot"><div class="price"><b>$585.000</b><span>o 3 cuotas de $195.000</span></div><a class="btn btn-ghost sm" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20Perfeccionamiento">Consultar <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
 
       <article class="course" data-k="exp">
-        <div class="c-img"><img loading="lazy" src="img/regata-900.webp" alt="Tripulación de regata banda afuera con spinnaker"></div>
+        <div class="c-img"><span class="c-cd" data-cd="2027-02-11"></span><img loading="lazy" src="img/regata-900.webp" alt="Tripulación de regata banda afuera con spinnaker"></div>
         <div class="c-body">
           <div class="c-tags"><span class="tag">Competición</span></div>
           <h3>Curso de Regata</h3>
           <p>4 meses en barcos escuela full regata (J24 y DS24), rotando puestos y corriendo el calendario de Córdoba.</p>
           <dl class="c-meta"><div><dt>Inicio</dt><dd data-inicio="2027-02-11">11 feb 2027</dd></div><div><dt>Horario</dt><dd>16:30 a 19:30</dd></div></dl>
-          <div class="c-foot"><div class="price"><b>4 × $220.000</b><span>por persona</span></div><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20el%20Curso%20de%20Regata">Consultar →</a></div>
+          <div class="c-alc req"><small>Barcos J24 y DS24 · calendario de Córdoba</small></div>
+          <div class="c-foot"><div class="price"><b>4 × $220.000</b><span>por persona</span></div><a class="btn btn-ghost sm" target="_blank" rel="noopener" href="https://wa.me/5493513406719?text=Hola%2C%20quiero%20consultar%20por%20el%20Curso%20de%20Regata">Consultar <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
     </div>

@@ -31,6 +31,15 @@ var INICIOS = [
     var f = new Date(dd.getAttribute('data-inicio') + 'T23:59:00-03:00').getTime();
     if (f < hoy) dd.textContent = 'Consultar fecha';
   });
+  var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  document.querySelectorAll('[data-cd]').forEach(function (pill) {
+    var iso = pill.getAttribute('data-cd'), f = new Date(iso + 'T23:59:00-03:00').getTime();
+    if (f < hoy) { pill.remove(); return; }
+    if (pill.hasAttribute('data-aprox')) { pill.textContent = 'Arranca en ' + MES[+iso.slice(5, 7) - 1]; return; }
+    var d = Math.ceil((new Date(iso + 'T00:00:00-03:00').getTime() - hoy) / 864e5);
+    pill.textContent = d <= 0 ? 'Arranca hoy' : d === 1 ? 'Arranca mañana' : 'Arranca en ' + d + ' días';
+    if (d <= 21) pill.classList.add('hot');
+  });
   var el = document.querySelector('[data-countdown]'), box = el && el.closest('.next-start');
   if (!el) return;
   var prox = INICIOS.filter(function (i) { return new Date(i.fecha).getTime() > hoy; })[0];
