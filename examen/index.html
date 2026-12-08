@@ -103,6 +103,29 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fig{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--fig-sky)}
 .fig svg{display:block;width:100%;height:auto;max-height:260px}
 .fb .fig{margin-top:4px}
+:root{--fig-sail:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fig-sail:#2C4757}}
+:root[data-theme="dark"]{--fig-sail:#2C4757}
+.fig.big svg{max-height:min(64vh,520px)}
+.fig .pt .d{fill:var(--surface);stroke:var(--accent);stroke-width:3}
+.fig .pt.mk .d{fill:var(--accent)}
+.fig .pt .halo{fill:none;stroke:var(--accent);stroke-width:2.5;opacity:.6}
+.fig .pt.ok .d{fill:var(--ok);stroke:var(--ok)}
+.fig .pt.bad .d{fill:var(--warn);stroke:var(--warn)}
+.fig .pt.miss .d{fill:var(--bad);stroke:var(--bad)}
+.fig.tap svg{cursor:pointer;touch-action:manipulation}
+.fig .lb{font:700 12.5px var(--body);paint-order:stroke;stroke:var(--fig-sky);stroke-width:4px;stroke-linejoin:round}
+.fig .lb.ok{fill:var(--ok)} .fig .lb.bad{fill:var(--warn)}
+.fig .plb{font:700 12px var(--body);fill:var(--fig-ink);paint-order:stroke;stroke:var(--fig-sea);stroke-width:3.5px;stroke-linejoin:round}
+.fig .plb.give{fill:var(--bad)} .fig .plb.stand{fill:var(--ok)}
+.fig .boat{cursor:pointer}
+.matchnames{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.matchnames .chip[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent-soft)}
+.matchnames .chip.done{opacity:.4;text-decoration:line-through}
+.hint{font-size:.92rem;color:var(--muted);margin:0}
+@keyframes ptpulse{0%,100%{opacity:.25}50%{opacity:.8}}
+.fig .pt .halo{animation:ptpulse 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.fig .pt .halo{animation:none}}
 
 </style>
 </head>
@@ -1214,16 +1237,290 @@ const CALCS = [
     } }
 ];
 
+// --- Partes del velero: dibujos propios con puntos para tocar ---
+const PARTES = (() => {
+  const S = {
+    jarcia: {name:"Jarcia y arboladura", vb:"0 0 340 380",
+      q:"Uní cada nombre con su lugar en el velero",
+      parts:[
+        ["mastil", "Mástil", "Palo vertical que sostiene las velas.", 112, 246, 100, 250, "end"],
+        ["proel", "Estay proel (de proa)", "Cable que sostiene el mástil hacia proa: va del tope del palo a la proa.", 46, 203, 46, 228, "middle"],
+        ["popel", "Estay popel (de popa)", "Cable que sostiene el mástil hacia popa: va del tope del palo a la popa.", 210, 150, 222, 154, "start"],
+        ["burdas", "Burdas", "Cables que tiran del mástil hacia popa desde las bandas. Refuerzan su verticalidad.", 252, 245, 252, 232, "middle"],
+        ["crucetas", "Crucetas", "Perchas cortas en el mástil que abren los obenques para darles ángulo.", 98, 107, 86, 111, "end"],
+        ["trinq", "Trinquetilla (babystay)", "Cable que va de la mitad del mástil hacia proa. Controla la curva del palo.", 89, 190, 77, 182, "end"],
+        ["obenques", "Obenques (altos y bajos)", "Cables que sostienen el mástil hacia los costados.", 128, 136, 140, 140, "start"],
+        ["botavara", "Botavara", "Percha horizontal donde va el pie de la vela mayor.", 150, 224, 150, 246, "middle"],
+        ["amantillo", "Amantillo", "Cabo que levanta el penol (la punta) de la botavara.", 195, 215, 195, 202, "middle"],
+        ["orza", "Orza o quillote", "Aleta bajo el casco: le da estabilidad y evita que el viento lo empuje de costado.", 174, 336, 174, 372, "middle"]
+      ]},
+    vela: {name:"Partes de la vela", vb:"0 0 340 380",
+      q:"Uní cada nombre con su lugar en la vela mayor",
+      parts:[
+        ["driza", "Puño de driza", "Esquina de arriba. Ahí se engancha la driza para izar la vela.", 74, 30, 86, 26, "start"],
+        ["amura", "Puño de amura", "Esquina de abajo, adelante, pegada al mástil.", 76, 289, 76, 276, "middle"],
+        ["escota", "Puño de escota", "Esquina de abajo, atrás. Desde ahí se caza la vela con la escota.", 284, 288, 330, 278, "end"],
+        ["gratil", "Grátil", "Borde de adelante de la vela, el que va contra el mástil.", 76, 160, 88, 164, "start"],
+        ["baluma", "Baluma", "Borde de atrás de la vela, el que queda libre.", 176, 124, 188, 124, "start"],
+        ["pujamen", "Pujamen", "Borde de abajo de la vela, sobre la botavara.", 180, 282, 180, 268, "middle"],
+        ["sables", "Sables", "Varillas metidas en la vela que le sostienen la forma a la baluma.", 224, 214, 212, 218, "end"],
+        ["vang", "Vang (contra)", "Aparejo que tira la botavara hacia abajo para aplanar la vela.", 106, 318, 118, 326, "start"],
+        ["mastil", "Mástil", "Palo vertical que sostiene las velas.", 69, 344, 82, 346, "start"],
+        ["botavara", "Botavara", "Percha horizontal donde va el pie de la vela mayor.", 300, 300, 330, 320, "end"]
+      ]},
+    planta: {name:"Casco visto desde arriba", vb:"0 0 340 360",
+      q:"Uní cada nombre con su lugar del casco (visto desde arriba)",
+      parts:[
+        ["proa", "Proa", "Parte delantera del casco.", 170, 38, 170, 22, "middle"],
+        ["popa", "Popa", "Parte trasera del casco.", 170, 318, 170, 346, "middle"],
+        ["babor", "Babor", "Banda izquierda, mirando de popa hacia proa.", 113, 205, 101, 209, "end"],
+        ["estribor", "Estribor", "Banda derecha, mirando de popa hacia proa.", 227, 205, 239, 209, "start"],
+        ["amurab", "Amura de babor", "Sector delantero de la banda de babor.", 133, 92, 121, 96, "end"],
+        ["amurae", "Amura de estribor", "Sector delantero de la banda de estribor.", 207, 92, 219, 96, "start"],
+        ["aletab", "Aleta de babor", "Sector trasero de la banda de babor.", 116, 292, 104, 296, "end"],
+        ["aletae", "Aleta de estribor", "Sector trasero de la banda de estribor.", 224, 292, 236, 296, "start"],
+        ["crujia", "Crujía", "Línea imaginaria del centro del barco, de proa a popa.", 170, 168, 182, 172, "start"]
+      ]},
+    perfil: {name:"Casco de costado", vb:"0 0 340 290",
+      q:"Uní cada nombre con su lugar en el casco",
+      parts:[
+        ["eslora", "Eslora", "Largo del barco, de proa a popa.", 170, 30, 170, 18, "middle"],
+        ["calado", "Calado", "Distancia de la línea de flotación a lo más bajo de la quilla.", 322, 226, 334, 264, "end"],
+        ["franco", "Francobordo", "Distancia de la línea de flotación a la cubierta.", 252, 129, 240, 133, "end"],
+        ["viva", "Obra viva", "Parte del casco que va sumergida.", 230, 182, 230, 212, "middle"],
+        ["muerta", "Obra muerta", "Parte del casco que queda fuera del agua.", 120, 130, 120, 119, "middle"],
+        ["flot", "Línea de flotación", "Línea donde el agua toca el casco.", 22, 160, 34, 178, "start"],
+        ["quilla", "Quilla", "Pieza más baja del casco, a lo largo de la crujía.", 180, 226, 180, 264, "middle"],
+        ["timon", "Pala de timón", "Pala bajo la popa con la que se gobierna el barco.", 284, 210, 272, 246, "middle"],
+        ["espejo", "Espejo de popa", "Tabla plana que cierra la popa.", 309, 112, 330, 96, "end"]
+      ]}
+  };
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" text-anchor="${o.a || "middle"}" fill="${o.c || "var(--fig-ink)"}" font-weight="${o.w || 400}" font-family="var(--body)">${s}</text>`;
+  const L = (x1, y1, x2, y2, w = 1.6, extra = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--fig-ink)" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+  const ar = `<defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="var(--fig-ink)"/></marker></defs>`;
+  const dim = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--fig-ink)" stroke-width="1.4" marker-start="url(#pk)" marker-end="url(#pk)"/>`;
+  const sea = (y, h) => `<rect y="${y}" width="340" height="${h}" fill="var(--fig-sea)" opacity=".72"/><line x1="0" y1="${y}" x2="340" y2="${y}" stroke="var(--fig-ink)" stroke-opacity=".35"/>`;
+  const DRAW = {
+    jarcia() {
+      const TOP = [112, 30];
+      let s = `<rect width="340" height="380" fill="var(--fig-sky)"/>`;
+      s += `<path d="M142 290 L198 290 L188 352 Q174 360 160 352Z" fill="var(--fig-ink)"/>`; // orza
+      s += `<path d="M266 288 L284 286 L280 332 Q272 338 266 332Z" fill="var(--fig-ink)"/>`; // timón
+      s += `<path d="M24 256 C100 266 220 266 304 260 L300 290 C230 300 120 300 64 292 Q40 280 24 256Z" fill="var(--fig-sail)" stroke="var(--fig-ink)" stroke-width="2"/>`;
+      s += `<path d="M150 260 L160 248 L222 248 L232 260" fill="none" stroke="var(--fig-ink)" stroke-width="1.6"/>`;
+      s += sea(288, 92);
+      s += L(TOP[0], TOP[1], 26, 257) + L(TOP[0], TOP[1], 300, 260); // estays
+      s += L(112, 128, 62, 262) + L(112, 110, 270, 262, 1.4, `stroke-dasharray="5 3"`); // trinquetilla, burdas
+      s += L(TOP[0], TOP[1], 200, 226, 1.2); // amantillo
+      s += `<polyline points="112,30 128,101 128,165 120,260" fill="none" stroke="var(--fig-ink)" stroke-width="1.3"/>` + L(112, 168, 94, 260, 1.3); // obenques
+      s += `<rect x="109" y="26" width="6" height="236" rx="2" fill="var(--fig-ink)"/>`;
+      s += L(96, 108, 129, 101, 3.2) + L(96, 171, 129, 165, 3.2); // crucetas
+      s += L(114, 222, 202, 226, 5.5); // botavara
+      return s;
+    },
+    vela() {
+      let s = `<rect width="340" height="380" fill="var(--fig-sky)"/>`;
+      s += `<path d="M10 352 H330 L322 380 H18Z" fill="var(--fig-sail)" stroke="var(--fig-ink)" stroke-width="1.6"/>`;
+      s += `<path d="M76 30 Q215 140 284 288 Q180 274 76 289Z" fill="var(--fig-sail)" stroke="var(--fig-ink)" stroke-width="2"/>`;
+      // sables: cortos, perpendiculares a la baluma
+      for (const t of [.3, .5, .72]) {
+        const x = (1 - t) * (1 - t) * 76 + 2 * t * (1 - t) * 215 + t * t * 284, y = (1 - t) * (1 - t) * 30 + 2 * t * (1 - t) * 140 + t * t * 288;
+        const dx = 2 * (1 - t) * (215 - 76) + 2 * t * (284 - 215), dy = 2 * (1 - t) * (140 - 30) + 2 * t * (288 - 140), n = Math.hypot(dx, dy);
+        s += L(x - 3 * dx / n, y - 3 * dy / n, x - 3 * dx / n - 34 * dy / n, y - 3 * dy / n + 34 * dx / n, 3);
+      }
+      s += `<rect x="66" y="14" width="7" height="340" rx="2" fill="var(--fig-ink)"/>`;
+      s += L(74, 296, 304, 298, 6) + L(140, 300, 72, 340, 2.2);
+      s += L(76, 30, 70, 30, 2) + `<circle cx="70" cy="18" r="3" fill="var(--fig-ink)"/>`;
+      return s;
+    },
+    planta() {
+      let s = `<rect width="340" height="360" fill="var(--fig-sea)"/>`;
+      s += `<path d="M170 28 C212 70 230 140 228 210 L224 320 L116 320 L112 210 C110 140 128 70 170 28Z" fill="var(--fig-sail)" stroke="var(--fig-ink)" stroke-width="2.2"/>`;
+      s += `<rect x="140" y="226" width="60" height="70" rx="10" fill="none" stroke="var(--fig-ink)" stroke-width="1.4"/>`;
+      s += `<path d="M148 120 L192 120 L196 200 L144 200Z" fill="none" stroke="var(--fig-ink)" stroke-width="1.4"/>`;
+      s += `<line x1="170" y1="14" x2="170" y2="340" stroke="var(--fig-ink)" stroke-width="1.4" stroke-dasharray="7 5"/>`;
+      s += `<circle cx="170" cy="112" r="5" fill="var(--fig-ink)"/>`;
+      return s;
+    },
+    perfil() {
+      let s = ar + `<rect width="340" height="290" fill="var(--fig-sky)"/>`;
+      s += `<path d="M150 192 L208 192 L198 246 L160 246Z" fill="var(--fig-ink)"/>`;
+      s += `<path d="M276 186 L292 184 L290 226 L278 228Z" fill="var(--fig-ink)"/>`;
+      s += `<path d="M30 104 C110 112 230 112 306 106 L310 160 L302 184 C240 200 120 200 70 188 Q44 150 30 104Z" fill="var(--fig-sail)" stroke="var(--fig-ink)" stroke-width="2"/>`;
+      s += `<path d="M120 108 L130 92 L210 92 L220 108" fill="none" stroke="var(--fig-ink)" stroke-width="1.6"/>`;
+      s += `<rect y="160" width="340" height="130" fill="var(--fig-sea)" opacity=".72"/>`;
+      s += `<line x1="6" y1="160" x2="334" y2="160" stroke="var(--fig-ink)" stroke-width="2" stroke-dasharray="8 4"/>`;
+      s += `<line x1="30" y1="22" x2="30" y2="96" stroke="var(--fig-ink)" stroke-opacity=".5"/><line x1="310" y1="22" x2="310" y2="98" stroke="var(--fig-ink)" stroke-opacity=".5"/>` + dim(32, 30, 308, 30);
+      s += `<line x1="200" y1="246" x2="334" y2="246" stroke="var(--fig-ink)" stroke-opacity=".5"/>` + dim(322, 162, 322, 244);
+      s += dim(252, 112, 252, 158);
+      return s;
+    }
+  };
+  function svg(k, o = {}) {
+    const set = S[k];
+    let s = DRAW[k]();
+    for (const [id, name, , x, y, lx, ly, la] of set.parts) {
+      const st = o.state && o.state[id], mk = o.mark === id;
+      if (o.mark && !mk) continue;
+      s += `<g class="pt${st ? " " + st : ""}${mk ? " mk" : ""}" data-id="${id}">`;
+      if (mk) s += `<circle cx="${x}" cy="${y}" r="15" class="halo"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="${mk ? 9 : 8.5}" class="d"/></g>`;
+      if (st) s += `<text x="${lx}" y="${ly}" text-anchor="${la}" class="lb ${st}">${name.replace(/ \(.*\)/, "")}</text>`;
+    }
+    return `<svg viewBox="${set.vb}" role="img" aria-label="${set.name}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  }
+  return {S, svg};
+})();
+
+// --- Juego de prioridad de paso: escenarios al azar ---
+const PRIO = (() => {
+  const COL = {rojo:"#D8352A", azul:"#2F63E0"};
+  const rad = d => d * Math.PI / 180, norm = d => ((d % 360) + 360) % 360;
+  const dir = h => [Math.sin(rad(h)), -Math.cos(rad(h))];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  // rel = ángulo desde la proa hasta donde viene el viento, en sentido horario
+  const relW = (W, h) => norm(W - h);
+  const tackOf = (W, h) => relW(W, h) < 180 ? "estribor" : "babor";
+  function headingFor(W, tack, lo = 48, hi = 160) {
+    const off = rand(lo, hi); // ángulo entre proa y viento
+    return norm(tack === "estribor" ? W - off : W + off);
+  }
+  function inside(p, m = 34) { return p[0] > m && p[0] < 340 - m && p[1] > m + 16 && p[1] < 262 - m; }
+  function make(type) {
+    for (let tries = 0; tries < 400; tries++) {
+      const W = Math.round(rand(0, 8)) * 45 % 360;
+      const u = dir(W); // hacia donde viene el viento (barlovento)
+      const C = [170 + rand(-20, 20), 148 + rand(-14, 14)];
+      let A, B;
+      if (type === "amuras") {
+        A = {kind:"vela", h:headingFor(W, "estribor")}; B = {kind:"vela", h:headingFor(W, "babor")};
+      } else if (type === "misma") {
+        const t = Math.random() < .5 ? "estribor" : "babor";
+        A = {kind:"vela", h:headingFor(W, t)}; B = {kind:"vela", h:headingFor(W, t)};
+        const d = Math.abs(norm(A.h - B.h + 180) - 180); if (d < 18 || d > 80) continue;
+      } else if (type === "motor") {
+        A = {kind:"vela", h:headingFor(W, Math.random() < .5 ? "estribor" : "babor")};
+        B = {kind:"motor", h:norm(A.h + (Math.random() < .5 ? 1 : -1) * rand(60, 120))};
+      } else { // alcance
+        const t = Math.random() < .5 ? "estribor" : "babor", h = headingFor(W, t, 60, 150);
+        A = {kind:"vela", h}; B = {kind:"vela", h:norm(h + rand(-6, 6))};
+        const d = dir(h), side = Math.random() < .5 ? 1 : -1, perp = [-d[1] * side, d[0] * side];
+        A.p = [C[0] - 10 * d[0], C[1] - 10 * d[1]];
+        B.p = [A.p[0] - 92 * d[0] + 26 * perp[0], A.p[1] - 92 * d[1] + 26 * perp[1]];
+        B.fast = true;
+      }
+      if (!A.p) {
+        const dA = rand(80, 118), dB = dA + rand(-14, 14), a = dir(A.h), b = dir(B.h);
+        A.p = [C[0] - dA * a[0], C[1] - dA * a[1]]; B.p = [C[0] - dB * b[0], C[1] - dB * b[1]];
+      }
+      if (!inside(A.p) || !inside(B.p) || Math.hypot(A.p[0] - B.p[0], A.p[1] - B.p[1]) < 70) continue;
+      const proj = p => (p[0] - 170) * u[0] + (p[1] - 148) * u[1];
+      if (type === "misma" && Math.abs(proj(A.p) - proj(B.p)) < 34) continue;
+      // el cartel del viento va en una esquina libre
+      const corners = [[46, 52], [294, 52], [46, 226], [294, 226]].filter(c => [A.p, B.p, C].every(p => Math.hypot(p[0] - c[0], p[1] - c[1]) > 70));
+      if (!corners.length) continue;
+      const [ra, rb] = Math.random() < .5 ? ["rojo", "azul"] : ["azul", "rojo"];
+      A.col = ra; B.col = rb;
+      for (const X of [A, B]) if (X.kind === "vela") X.tack = tackOf(W, X.h);
+      let give, why;
+      if (type === "amuras") { give = B; why = `Distinta amura: tiene prioridad el que va amurado a estribor. Se aparta el amurado a babor.`; }
+      else if (type === "misma") {
+        const wind = proj(A.p) > proj(B.p) ? A : B; A.wind = wind === A; B.wind = wind === B; give = wind;
+        why = `Los dos van amurados a ${A.tack}. Con la misma amura, el de barlovento se aparta del de sotavento.`;
+      } else if (type === "motor") { give = B; why = `Un barco a motor se aparta del velero (salvo que el velero lo esté alcanzando).`; }
+      else { give = B; why = `El que alcanza siempre se aparta, sin importar la amura ni si viene a sotavento.`; }
+      return {type, W, C, A, B, give, stand:give === A ? B : A, why, wc:corners[Math.floor(Math.random() * corners.length)]};
+    }
+    return null;
+  }
+  const nm = X => "el " + X.col;
+  function tackTxt(X) { return `${nm(X)[0].toUpperCase() + nm(X).slice(1)} recibe el viento por ${X.tack} (la botavara va a ${X.tack === "estribor" ? "babor" : "estribor"}): amura de ${X.tack}.`; }
+  function boat(X, W, ann) {
+    const c = COL[X.col];
+    let g = `<g transform="translate(${X.p[0].toFixed(1)} ${X.p[1].toFixed(1)}) rotate(${X.h.toFixed(1)})">`;
+    const wake = X.fast ? 46 : 24;
+    g += `<path d="M-6 20 L-11 ${20 + wake} M6 20 L11 ${20 + wake}" stroke="var(--fig-ink)" stroke-opacity=".35" stroke-width="1.5" fill="none"/>`;
+    if (X.kind === "motor") {
+      g += `<path d="M0 -22 C10 -12 11 4 10 20 L-10 20 C-11 4 -10 -12 0 -22Z" fill="${c}" stroke="var(--fig-ink)" stroke-width="1.2"/><rect x="-6" y="-4" width="12" height="12" rx="2" fill="var(--fig-sky)" opacity=".85"/>`;
+    } else {
+      g += `<path d="M0 -22 C10 -11 11 5 9 20 L-9 20 C-11 5 -10 -11 0 -22Z" fill="${c}" stroke="var(--fig-ink)" stroke-width="1.2"/>`;
+      const off = Math.min(relW(W, X.h), 360 - relW(W, X.h));
+      const a = rad(Math.max(8, Math.min(78, (off - 35) * .55 + 8)));
+      const sx = X.tack === "estribor" ? -1 : 1, Lb = 30; // botavara a sotavento
+      const ex = sx * Lb * Math.sin(a), ey = -6 + Lb * Math.cos(a);
+      const mx = ex / 2 + sx * 11 * Math.cos(a), my = (-6 + ey) / 2 + 11 * Math.sin(a) * 0.5;
+      g += `<path d="M0 -6 Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}Z" fill="var(--fig-sail)" stroke="var(--fig-ink)" stroke-width="1.2"/>`;
+      g += `<line x1="0" y1="-6" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="var(--fig-ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="-6" r="2.6" fill="var(--fig-ink)"/>`;
+    }
+    g += `</g>`;
+    const lbl = X.kind === "motor" ? "lancha" : X.fast ? "más rápido" : "";
+    let t = lbl ? `<text x="${X.p[0]}" y="${X.p[1] + 40}" text-anchor="middle" class="plb">${lbl}</text>` : "";
+    if (ann) t += `<text x="${X.p[0]}" y="${X.p[1] - 30}" text-anchor="middle" class="plb ${ann === "cede" ? "give" : "stand"}">${ann === "cede" ? "se aparta" : "tiene paso"}</text>`;
+    return `<g class="boat" data-opt="${X.col === "rojo" ? "El rojo" : "El azul"}"><circle cx="${X.p[0]}" cy="${X.p[1]}" r="32" fill="transparent"/>${g}${t}</g>`;
+  }
+  function svg(sc, ann) {
+    const {W, C, A, B} = sc, u = dir(W), v = [-u[0], -u[1]];
+    let s = `<defs><marker id="pw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--muted)"/></marker><marker id="pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--accent)"/></marker></defs>`;
+    s += `<rect width="340" height="262" fill="var(--fig-sea)"/>`;
+    // estelas de viento tenues por toda la escena
+    for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) {
+      const px = 170 + i * 52 * -v[1] + j * 70 * v[0] + (j % 2) * 20, py = 131 + i * 52 * v[0] + j * 70 * v[1];
+      s += `<line x1="${(px - 9 * v[0]).toFixed(1)}" y1="${(py - 9 * v[1]).toFixed(1)}" x2="${(px + 9 * v[0]).toFixed(1)}" y2="${(py + 9 * v[1]).toFixed(1)}" stroke="var(--muted)" stroke-opacity=".35" stroke-width="1.4" marker-end="url(#pw)"/>`;
+    }
+    const [wx, wy] = sc.wc;
+    s += `<circle cx="${wx}" cy="${wy}" r="30" fill="var(--fig-sky)" stroke="var(--line)"/>`;
+    s += `<line x1="${(wx - 20 * v[0]).toFixed(1)}" y1="${(wy - 20 * v[1]).toFixed(1)}" x2="${(wx + 20 * v[0]).toFixed(1)}" y2="${(wy + 20 * v[1]).toFixed(1)}" stroke="var(--accent)" stroke-width="5" marker-end="url(#pv)"/>`;
+    s += `<text x="${wx}" y="${wy + (wy < 130 ? 46 : -38)}" text-anchor="middle" class="plb" style="fill:var(--accent)">VIENTO</text>`;
+    if (sc.type !== "alcance") {
+      for (const X of [A, B]) s += `<line x1="${X.p[0]}" y1="${X.p[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--fig-ink)" stroke-opacity=".4" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+      s += `<circle cx="${C[0]}" cy="${C[1]}" r="9" fill="none" stroke="var(--bad)" stroke-width="2"/><text x="${C[0]}" y="${C[1] + 4.5}" text-anchor="middle" class="plb" style="fill:var(--bad)">!</text>`;
+    } else {
+      const d = dir(A.h);
+      s += `<line x1="${B.p[0]}" y1="${B.p[1]}" x2="${(B.p[0] + 150 * d[0]).toFixed(1)}" y2="${(B.p[1] + 150 * d[1]).toFixed(1)}" stroke="var(--fig-ink)" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    }
+    s += boat(A, W, ann && (sc.give === A ? "cede" : "paso")) + boat(B, W, ann && (sc.give === B ? "cede" : "paso"));
+    return `<svg viewBox="0 0 340 262" role="img" aria-label="Dos barcos que se cruzan, visto desde arriba" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  }
+  const NAME = {amuras:"Distinta amura", misma:"Misma amura", motor:"Velero y lancha", alcance:"Barco que alcanza"};
+  // variantes: 0 quién tiene paso · 1 quién se aparta · 2 qué amura lleva · 3 quién está a barlovento
+  const VARS = {amuras:[0, 1, 2], misma:[0, 1, 2, 3], motor:[0, 1], alcance:[0, 1]};
+  function question(type, v) {
+    const sc = make(type) || make("amuras");
+    const {A, B, give, stand} = sc;
+    const lines = [];
+    for (const X of [A, B]) if (X.kind === "vela" && (type === "amuras" || type === "misma" || v === 2)) lines.push(tackTxt(X));
+    if (type === "misma") lines.push(`${nm(give)[0].toUpperCase() + nm(give).slice(1)} está más cerca de donde viene el viento: está a barlovento.`);
+    lines.push(sc.why);
+    let q, o, f = svg(sc), fa = svg(sc, true);
+    if (v === 0) { q = "¿Quién tiene prioridad de paso? Tocá el barco o elegí abajo."; o = [stand, give]; }
+    else if (v === 1) { q = "¿Quién tiene que apartarse? Tocá el barco o elegí abajo."; o = [give, stand]; }
+    else if (v === 2) {
+      const X = Math.random() < .5 ? A : B;
+      q = `¿Con qué amura navega ${nm(X)}?`;
+      return {q, o:["Amurado a " + X.tack, "Amurado a " + (X.tack === "estribor" ? "babor" : "estribor")], a:0, fhtml:f, after:fa,
+        e:tackTxt(X) + "\nLa amura es la banda por donde entra el viento; la botavara siempre queda del lado contrario."};
+    } else {
+      q = "¿Cuál de los dos está a barlovento? Tocá el barco o elegí abajo.";
+      o = [give, stand];
+      return {q, o:o.map(X => X.col === "rojo" ? "El rojo" : "El azul"), a:0, fhtml:f, after:fa,
+        e:`Barlovento es de donde viene el viento. ${nm(give)[0].toUpperCase() + nm(give).slice(1)} está más arriba respecto del viento.\nCon la misma amura, ese es el que se aparta.`};
+    }
+    return {q, o:o.map(X => X.col === "rojo" ? "El rojo" : "El azul"), a:0, fhtml:f, after:fa, e:lines.join("\n")};
+  }
+  return {question, VARS, NAME};
+})();
+
 (() => {
   const CATS = [
     {k:"Nav", name:"Navegación"}, {k:"Seg", name:"Seguridad"}, {k:"Leg", name:"Legislación y RIPA"},
     {k:"Boy", name:"Boyas"}, {k:"Luc", name:"Luces y marcas de buques"}, {k:"Calc", name:"Cálculos"},
-    {k:"Nom", name:"Nomenclatura y maniobra"}, {k:"Met", name:"Meteorología"}
+    {k:"Nom", name:"Nomenclatura y maniobra"}, {k:"Met", name:"Meteorología"},
+    {k:"Vel", name:"Partes del velero"}, {k:"Pri", name:"Prioridad de paso: juego"}
   ];
   const EXAM = {
-    patron:{main:["Nav","Seg","Leg","Boy","Calc"], extra:["Luc"], def:["Nav","Seg","Leg","Boy","Calc"],
+    patron:{main:["Nav","Seg","Leg","Boy","Calc"], extra:["Vel","Pri","Luc"], def:["Nav","Seg","Leg","Boy","Calc","Vel","Pri"],
       note:""},
-    timonel:{main:["Nom","Seg","Nav","Leg","Met"], extra:["Boy","Luc"], def:["Nom","Seg","Nav","Leg","Met"],
+    timonel:{main:["Nom","Seg","Nav","Leg","Met"], extra:["Vel","Pri","Boy","Luc"], def:["Nom","Seg","Nav","Leg","Met","Vel","Pri"],
       note:""}
   };
   const LS = "preguntero-patron-v1";
@@ -1234,6 +1531,7 @@ const CALCS = [
   if (store.prefs.v3 && !store.prefs.v4) { store.prefs.catsBy.timonel = EXAM.timonel.def.slice(); store.prefs.v4 = true; save(store); }
   if (!store.prefs.v3) { store.prefs.v4 = true; store.prefs.exam = "patron"; store.prefs.catsBy = {patron:EXAM.patron.def.slice(), timonel:EXAM.timonel.def.slice()}; store.prefs.v3 = true; save(store); }
   if (!store.prefs.v5) { const pc = store.prefs.catsBy && store.prefs.catsBy.patron; if (pc && !pc.includes("Calc")) pc.push("Calc"); store.prefs.v5 = true; save(store); }
+  if (!store.prefs.v6) { for (const x of ["patron", "timonel"]) { const c = store.prefs.catsBy && store.prefs.catsBy[x]; if (c) for (const k of ["Vel", "Pri"]) if (!c.includes(k)) c.push(k); } store.prefs.v6 = true; save(store); }
   const exam = () => EXAM[store.prefs.exam] ? store.prefs.exam : "patron";
   const curCats = () => store.prefs.catsBy[exam()];
 
@@ -1270,6 +1568,31 @@ const CALCS = [
       q: l.g === "noche" ? "De noche ves estas luces. ¿Qué es?" : "De día ves estas marcas en un buque. ¿Qué indican?",
       o:[l.n, ...others.slice(0,3).map(x => x.n)]};
   }
+  function parteQ(k, p) {
+    const set = PARTES.S[k], others = shuffle(set.parts.filter(x => x !== p));
+    return {key:"parte-" + k + "-" + p[0], c:"Vel", q:"¿Cómo se llama la parte marcada?", fhtml:PARTES.svg(k, {mark:p[0]}),
+      o:[p[1], ...others.slice(0, 3).map(x => x[1])], a:0, e:p[1] + ": " + p[2]};
+  }
+  function matchQ(k) {
+    const set = PARTES.S[k];
+    return {key:"unir-" + k, c:"Vel", kind:"match", set:k, q:set.q, o:[""], a:0};
+  }
+  function velPool() {
+    const items = [];
+    for (const k of Object.keys(PARTES.S)) {
+      for (let i = 0; i < 3; i++) items.push(() => matchQ(k));
+      PARTES.S[k].parts.forEach(p => items.push(() => parteQ(k, p)));
+    }
+    return items;
+  }
+  function priPool() {
+    const items = [];
+    for (const [t, vs] of Object.entries(PRIO.VARS)) for (const v of vs) {
+      const n = v === 0 ? 4 : v === 1 ? 2 : 1;
+      for (let i = 0; i < n; i++) items.push(() => ({key:"prio-" + t + "-" + v, c:"Pri", ...PRIO.question(t, v)}));
+    }
+    return items;
+  }
   function calcQ(c, mode) {
     const g = c[mode]();
     return { key:"calc-" + c.key + "-" + mode, c:"Calc", ref:c.ref, fe:CALC_FIGS[c.key], ...g };
@@ -1284,9 +1607,11 @@ const CALCS = [
     if (cats.includes("Boy")) BOYAS.forEach(b => { for (let v = 0; v < (CARD[b.k] ? 4 : 3); v++) items.push(() => boyaQ(b, v)); });
     if (cats.includes("Luc")) LUC.forEach(l => items.push(() => lucQ(l)));
     if (cats.includes("Calc")) CALCS.forEach(c => { items.push(() => calcQ(c, mode)); items.push(() => calcQ(c, mode)); });
+    if (cats.includes("Vel")) items.push(...velPool());
+    if (cats.includes("Pri")) items.push(...priPool());
     return items;
   }
-  const countFor = k => k === "Boy" ? BOYAS.length * 3 + 4 : k === "Luc" ? LUC.length : k === "Calc" ? CALCS.length * 2 : bank().filter(q => q.c === k).length;
+  const countFor = k => k === "Boy" ? BOYAS.length * 3 + 4 : k === "Luc" ? LUC.length : k === "Calc" ? CALCS.length * 2 : k === "Vel" ? velPool().length : k === "Pri" ? priPool().length : bank().filter(q => q.c === k).length;
 
   const $ = id => document.getElementById(id);
   const catName = k => (CATS.find(c => c.k === k) || {name:""}).name;
@@ -1350,7 +1675,13 @@ const CALCS = [
     const tagName = catName(cur.c);
     $("qtag").textContent = (cur.again ? "Otra vez · " : "") + tagName; $("qtag").className = "tag" + (cur.again ? " again" : "");
     $("qtext").textContent = cur.q;
-    $("qfig").innerHTML = FIG(cur.f); $("qfig").hidden = !cur.f;
+    $("qfig").innerHTML = cur.fhtml || FIG(cur.f); $("qfig").hidden = !(cur.f || cur.fhtml || cur.kind === "match");
+    $("qfig").className = "fig" + (cur.kind === "match" ? " big tap" : cur.c === "Vel" ? " big" : cur.c === "Pri" ? " big tap" : "");
+    $("fb").innerHTML = ""; $("next").hidden = true;
+    if (cur.kind === "match") { renderMatch(); updateTop(); return; }
+    $("qfig").querySelectorAll("[data-opt]").forEach(el => el.onclick = () => {
+      const i = cur.order.findIndex(o => o.t === el.dataset.opt); if (i >= 0) answer(i);
+    });
     const ul = $("opts"); ul.innerHTML = "";
     order.forEach((o, i) => {
       const li = document.createElement("li");
@@ -1364,6 +1695,58 @@ const CALCS = [
     $("fb").innerHTML = ""; $("next").hidden = true;
     updateTop();
   }
+  function renderMatch() {
+    const set = PARTES.S[cur.set], st = {}, misses = new Set();
+    const names = shuffle(set.parts.map(p => p[0]));
+    let sel = names[0];
+    const fig = $("qfig"), ul = $("opts");
+    const draw = () => {
+      fig.innerHTML = PARTES.svg(cur.set, {state:st});
+      const svg = fig.querySelector("svg");
+      svg.onclick = e => {
+        if (answered || !sel) return;
+        const m = svg.getScreenCTM(); if (!m) return;
+        const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+        let best = null, bd = 30;
+        for (const p of set.parts) { if (st[p[0]]) continue; const d = Math.hypot(p[3] - pt.x, p[4] - pt.y); if (d < bd) { bd = d; best = p; } }
+        if (!best) return;
+        if (best[0] === sel) st[sel] = misses.has(sel) ? "bad" : "ok";
+        else {
+          misses.add(sel);
+          const g = svg.querySelector(`.pt[data-id="${best[0]}"]`); if (g) { g.classList.add("miss"); }
+          $("mhint").textContent = `No, ese punto no es ${set.parts.find(p => p[0] === sel)[1].replace(/ \(.*\)/, "")}. Probá otro.`;
+          setTimeout(() => { if (g) g.classList.remove("miss"); }, 600);
+          return;
+        }
+        const left = names.filter(n => !st[n]);
+        sel = left[0] || null;
+        $("mhint").textContent = sel ? "" : "";
+        draw(); chips();
+        if (!sel) {
+          answered = true;
+          const ok = misses.size === 0, n = set.parts.length;
+          const bad = set.parts.filter(p => misses.has(p[0]));
+          settle(ok, bad.map(p => p[1]).join(", "),
+            ok ? `Las ${n} partes a la primera.` : `Acertaste ${n - bad.length} de ${n} a la primera. Repasá:\n` + bad.map(p => `• ${p[1]}: ${p[2]}`).join("\n"),
+            `${n - bad.length} de ${n} a la primera`);
+        }
+      };
+    };
+    const chips = () => {
+      ul.innerHTML = `<li><p class="hint" id="mhint"></p></li><li><ul class="matchnames"></ul></li>`;
+      const box = ul.querySelector(".matchnames");
+      for (const id of names) {
+        const p = set.parts.find(x => x[0] === id);
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.className = "chip" + (st[id] ? " done" : ""); b.textContent = p[1];
+        b.disabled = !!st[id] || answered; b.setAttribute("aria-pressed", id === sel);
+        b.onclick = () => { sel = id; chips(); };
+        li.appendChild(b); box.appendChild(li);
+      }
+      $("mhint").textContent = sel ? `Tocá en el dibujo: ${set.parts.find(x => x[0] === sel)[1]}` : "";
+    };
+    draw(); chips();
+  }
   function updateTop() {
     $("score").innerHTML = `<b class="ok">${right}</b> bien · <b class="bad">${wrongList.length}</b> mal · ${done}/${total}`;
     $("prog").style.width = (total ? done / total * 100 : 0) + "%";
@@ -1373,21 +1756,24 @@ const CALCS = [
     const ok = cur.order[i].ok;
     const btns = [...document.querySelectorAll("#opts .opt")];
     btns.forEach((b, j) => { b.disabled = true; if (cur.order[j].ok) b.classList.add("right"); else if (j === i) b.classList.add("wrong"); else b.classList.add("dim"); });
+    if (cur.after) $("qfig").innerHTML = cur.after;
+    settle(ok, cur.o[cur.a], cur.e);
+  }
+  function settle(ok, correct, exp, badTitle) {
     const s = store.stats[cur.key] ||= {seen:0, ok:0, lastWrong:false};
     s.seen++; if (ok) s.ok++; s.lastWrong = !ok; save(store);
     if (!cur.again) { done++; if (ok) right++; }
     if (!ok) {
-      if (!cur.again) wrongList.push({id:catName(cur.c), q:cur.q, a:cur.o[cur.a], make:cur.make});
+      if (!cur.again) wrongList.push({id:catName(cur.c), q:cur.q, a:correct, make:cur.make});
       deck.splice(Math.min(deck.length, 4 + Math.floor(Math.random() * 3)), 0, {make:cur.make, again:true});
     }
-    const correct = cur.o[cur.a];
     const fb = $("fb");
-    fb.innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><strong>${ok ? "Bien" : "No. La correcta es:"}</strong>
+    fb.innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><strong>${ok ? "Bien" : badTitle || "No. La correcta es:"}</strong>
       ${ok ? "" : `<p><b></b></p>`}<p class="exp"></p>
       ${cur.fe && cur.fe !== cur.f ? `<figure class="fig">${FIG(cur.fe)}</figure>` : ""}
       ${!ok ? `<p class="ref">Te la vuelvo a preguntar en unas preguntas.</p>` : ""}</div>`;
     if (!ok) fb.querySelector("b").textContent = correct;
-    fb.querySelector(".exp").textContent = cur.e; fb.querySelector(".exp").hidden = !cur.e;
+    fb.querySelector(".exp").textContent = exp; fb.querySelector(".exp").hidden = !exp;
     $("next").hidden = false; $("next").textContent = deck.length ? "Siguiente" : "Ver resultado"; $("next").focus();
     updateTop();
   }
@@ -1397,7 +1783,7 @@ const CALCS = [
     if ($("play").hidden) return;
     const n = "12345".indexOf(e.key), l = "abcde".indexOf(e.key.toLowerCase());
     const idx = n >= 0 ? n : l;
-    if (!answered && idx >= 0 && cur && idx < cur.order.length) answer(idx);
+    if (!answered && idx >= 0 && cur && cur.kind !== "match" && idx < cur.order.length) answer(idx);
     else if (answered && e.key === "Enter" && document.activeElement !== $("next")) nextQ();
   });
 
