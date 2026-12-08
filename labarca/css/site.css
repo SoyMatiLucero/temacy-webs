@@ -400,3 +400,7 @@ a.badge{text-decoration:none;color:inherit}
 .course::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--sun);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none;z-index:3}
 .course:hover::before{opacity:1}
 @media (prefers-reduced-motion:reduce){.c-cd::before{animation:none}.course:hover .alc-bar i.on::after{animation:none}}
+/* Video del hero: alto limitado a 16:9 (+parallax) para que no se agrande de más, velero a la derecha y fundido abajo */
+.hero-media:has(.bgv.on){background:var(--bg)}
+.hero-media:has(.bgv.on) picture{opacity:0;transition:opacity 1.2s}
+.hero .bgv{top:18%;height:min(82%,60vw);object-position:100% 0%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
