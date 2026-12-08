@@ -19,11 +19,24 @@ var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   f(); window.addEventListener('scroll', f, { passive: true });
 })();
 
-// Cuenta regresiva al próximo inicio
+// Próximos inicios: la cuenta regresiva salta sola al siguiente curso, y las fechas vencidas dicen "Consultar"
+var INICIOS = [
+  { curso: 'Timonel de Yate', fecha: '2027-01-26T20:00:00-03:00' },
+  { curso: 'Patrón de Yate', fecha: '2027-01-27T20:00:00-03:00' },
+  { curso: 'Curso de Regata', fecha: '2027-02-11T16:30:00-03:00' }
+];
 (function () {
-  var el = document.querySelector('[data-countdown]');
+  var hoy = Date.now();
+  document.querySelectorAll('[data-inicio]').forEach(function (dd) {
+    var f = new Date(dd.getAttribute('data-inicio') + 'T23:59:00-03:00').getTime();
+    if (f < hoy) dd.textContent = 'Consultar fecha';
+  });
+  var el = document.querySelector('[data-countdown]'), box = el && el.closest('.next-start');
   if (!el) return;
-  var t = new Date(el.getAttribute('data-countdown')).getTime();
+  var prox = INICIOS.filter(function (i) { return new Date(i.fecha).getTime() > hoy; })[0];
+  if (!prox) { box.hidden = true; return; }
+  document.querySelector('[data-cd-label]').textContent = 'Próximo inicio · ' + prox.curso;
+  var t = new Date(prox.fecha).getTime();
   function tick() {
     var s = Math.max(0, t - Date.now()) / 1000;
     el.querySelector('[data-u=d]').textContent = Math.floor(s / 86400);
@@ -140,13 +153,13 @@ window.addEventListener('DOMContentLoaded', function () {
   gsap.from('.h-hero .ln', { yPercent: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .09, delay: .15 });
   gsap.from('.coord, .hero .lead, .hero .ctas, .hero-badges, .next-start', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: .08, delay: .55 });
   gsap.fromTo('.hero-media img', { scale: 1.12 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
-  gsap.to('.hero-media', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-media', { yPercent: 15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // cifras
   ScrollTrigger.create({ trigger: '.stats', start: 'top 85%', once: true, onEnter: function () { nums.forEach(countUp); } });
 
   // revelados
-  var sel = '.sec-head, .filters, .course, .range-copy, .chart, .b, .path, .lake, .fleet-img, .fleet-in > div:last-child, .m, .faq-in > div:first-child, .acc details, .final-in';
+  var sel = '.rev-head, .rv-card, .sec-head, .filters, .course, .range-copy, .chart, .b, .path, .lake, .fleet-img, .fleet-in > div:last-child, .m, .faq-in > div:first-child, .acc details, .final-in';
   gsap.utils.toArray(sel).forEach(function (el) {
     gsap.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
