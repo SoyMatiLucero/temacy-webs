@@ -73,8 +73,8 @@ T.forEach(([n, ti, r, v]) => {
   li.innerHTML = `<div class="top"><span class="n">${isNaN(+n) ? n : +n}</span><span class="ti"></span><span class="r"></span></div>`;
   li.querySelector(".ti").textContent = ti; li.querySelector(".r").textContent = r;
   const vid = document.createElement("video");
-  Object.assign(vid, { controls: true, preload: "none", playsInline: true, poster: v + ".jpg" });
-  vid.src = v + ".mp4"; vid.setAttribute("aria-label", "Video: " + ti);
+  Object.assign(vid, { controls: true, preload: "none", playsInline: true, poster: v + ".jpg?v=hd" });
+  vid.src = v + ".mp4?v=hd"; vid.setAttribute("aria-label", "Video: " + ti);
   vid.addEventListener("play", () => document.querySelectorAll("video").forEach(o => { if (o !== vid) o.pause(); }));
   li.appendChild(vid); list.appendChild(li);
 });
