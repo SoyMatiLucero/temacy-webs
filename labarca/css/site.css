@@ -546,3 +546,5 @@ a.badge{text-decoration:none;color:inherit}
 @media (max-width:1080px){.boats{grid-template-columns:1fr 1fr}.pg-facts{grid-template-columns:repeat(2,auto)}.pg-facts div:nth-child(3){border-left:0}.pg-facts div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:860px){.pg-2col,.gourmet,.colonia,.trips2{grid-template-columns:1fr;gap:34px}.xp,.xp:nth-child(even){grid-template-columns:1fr}.xp:nth-child(even) .xp-img{order:0}.xp-img{aspect-ratio:16/10}.tl{grid-template-columns:repeat(2,1fr);gap:24px 0}.tl::before{display:none}}
 @media (max-width:620px){.boats,.inc{grid-template-columns:1fr}.pg-facts{width:100%}.pg-facts div{padding:14px 16px}.trip .ticks{grid-template-columns:1fr}.trip-meta{grid-template-columns:1fr 1fr}.pg-hero-img img{object-position:62% 50%}.pg-hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(6,19,31,.6) 55%,rgba(6,19,31,.25) 100%)}}
+/* Titular largo de portada */
+.h-hero.h-long{font-size:clamp(40px,5.6vw,88px);max-width:15ch;line-height:.96}
